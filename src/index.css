@@ -1,0 +1,68 @@
+* {
+  margin: 2px;
+  padding: 0;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10ch, 15ch));
+  gap: 1ch;
+  a {
+    text-align: center;
+    text-decoration: none;
+    border: 2px dotted black;
+    font-style: italic;
+    color: black;
+  }
+  a:hover {
+    background-color: rgb(129, 235, 102);
+  }
+}
+
+.active {
+  color: rgb(194, 81, 247);
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10ch, 50ch));
+  list-style: none;
+  gap: 2ch;
+}
+
+.book {
+  img {
+    width: 10ch;
+    height: 10ch;
+  }
+  border: 1px solid black;
+  padding: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.book:hover {
+  background-color: rgb(238, 235, 235);
+}
+
+.bookTitle {
+  color: rgb(45, 190, 142);
+  font-size: 1.5rem;
+}
+
+#selectedBook {
+  background-color: rgb(238, 235, 235);
+  border: 1px solid black;
+  padding: 0;
+  margin: 0;
+  img {
+    margin: 0;
+  }
+}
+
+.available {
+  color: green;
+}
+
+.unavailable {
+  color: red;
+}
