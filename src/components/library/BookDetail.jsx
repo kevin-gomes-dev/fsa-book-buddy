@@ -8,7 +8,7 @@ import { useAuth } from "../auth/AuthContext";
 export default function BookDetail() {
   const { token } = useAuth();
   const { bookId } = useParams();
-  const { getAndSelectBook, selectedBook, reserve } = useLibrary();
+  const { getAndSelectBook, selectedBook, reserve, syncBooks } = useLibrary();
   const nav = useNavigate();
   useEffect(() => {
     getAndSelectBook(bookId);

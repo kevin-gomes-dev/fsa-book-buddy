@@ -4,15 +4,13 @@ import Book from "../library/Book";
 import { useLibrary } from "../library/LibraryContext";
 import { NavLink } from "react-router";
 export default function Account() {
-  const [bookReturned, setBookReturned] = useState(false);
   const { getUserInfo, userInfo } = useAuth();
   const { books, getReservedBooks, returnBook, syncBooks } = useLibrary();
 
   useEffect(() => {
     getUserInfo();
     syncBooks();
-    setBookReturned(false);
-  }, [bookReturned]);
+  }, []);
 
   return (
     <>
@@ -32,7 +30,6 @@ export default function Account() {
                   <button
                     onClick={async () => {
                       returnBook(reservation.id);
-                      setBookReturned(true);
                     }}
                   >
                     Return

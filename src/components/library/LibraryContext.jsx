@@ -8,7 +8,7 @@ export function LibraryProvider({ children }) {
   const [books, setBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState();
   const [reservations, setReservations] = useState();
-  const { token } = useAuth();
+  const { token, getUserInfo } = useAuth();
 
   // Logic
   async function syncBooks() {
@@ -33,12 +33,13 @@ export function LibraryProvider({ children }) {
 
   async function reserve(token, bookId) {
     const req = await reserveBook(token, bookId);
-    console.log(req);
+    await syncBooks();
   }
 
   async function returnBook(reservationId) {
     const req = await deleteReservation(token, reservationId);
-    console.log(req);
+    await getUserInfo();
+    await syncBooks();
   }
 
   useEffect(() => {
