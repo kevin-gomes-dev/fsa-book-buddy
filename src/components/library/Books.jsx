@@ -2,6 +2,8 @@ import { Link } from "react-router";
 import Book from "./Book";
 import { useLibrary } from "./LibraryContext";
 
+// TODO: Books not refreshing on checkout, wrong highlighted links
+
 export default function Books() {
   const { books } = useLibrary();
   return (

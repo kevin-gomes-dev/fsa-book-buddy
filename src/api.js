@@ -1,3 +1,4 @@
+// https://fsa-book-buddy-b6e748d1380d.herokuapp.com/docs/#tag/API-Usage
 import axios from "axios";
 const API = import.meta.env.VITE_API;
 
@@ -5,7 +6,7 @@ const API = import.meta.env.VITE_API;
  * Private helper to log errors of requests, meant to be used in the catch block
  * @param {*} error
  */
-function logError(error, funcName = "") {
+function logError(error, funcName = "<NO_FUNCTION_GIVEN>") {
   console.error("Error in " + funcName);
   if (error.response) {
     console.error("data", error.response.data);
@@ -35,7 +36,7 @@ export async function getBooks() {
  * @param {number} id The id of the book you wish to get
  * @return {*} The request's data
  */
-export async function getBook(id) {
+export async function getBookDetails(id) {
   try {
     const req = await axios.get(API + "/books/" + id);
     if (req.status === 200) return req.data;
@@ -73,5 +74,46 @@ export async function getAccountDetails(token) {
   } catch (e) {
     logError(e, "getAccountDetails");
     return null;
+  }
+}
+
+/**
+ * GET reservations
+ * @param {string} token Token of logged in user
+ * @returns {any[]} List of reservations of user with given token
+ */
+export async function getReservations(token) {
+  try {
+    const req = await axios.get(API + "/reservations", { headers: { Authorization: "Bearer " + token } });
+    if (req.status === 200) return req.data;
+  } catch (e) {
+    logError(e, "reserveBook");
+    return null;
+  }
+}
+
+/**
+ * POST request to reserve a book
+ * @param {string} token Token of logged in user
+ * @param {number} bookId Book to reserve
+ * @returns {*} An object with the reservation id (id), bookId and userId
+ */
+export async function reserveBook(token, bookId) {
+  try {
+    const req = await axios.post(API + "/reservations", { bookId }, { headers: { Authorization: "Bearer " + token } });
+    return req;
+  } catch (e) {
+    logError(e, "reserveBook");
+  }
+}
+
+export async function deleteReservation(token, reservationId) {
+  try {
+    const req = await axios.delete(API + "/reservations/" + reservationId, {
+      headers: { Authorization: "Bearer " + token },
+    });
+    return req;
+  } catch (e) {
+    logError(e, "deleteBook");
   }
 }

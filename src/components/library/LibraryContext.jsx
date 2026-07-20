@@ -1,29 +1,53 @@
 import { useContext, useState, createContext, useEffect } from "react";
-import { getBook, getBooks } from "../../api";
+import { deleteReservation, getBookDetails, getBooks, getReservations, reserveBook } from "../../api";
 import data from "../../../sample_data";
+import { useAuth } from "../auth/AuthContext";
 const LibraryContext = createContext();
 export function LibraryProvider({ children }) {
   // State (remove sample data and use useEffect)
-  const [books, setBooks] = useState(data);
+  const [books, setBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState();
+  const [reservations, setReservations] = useState();
+  const { token } = useAuth();
 
   // Logic
   async function syncBooks() {
-    const books = await getBooks();
-    setBooks(books);
+    const newBooks = await getBooks();
+    setBooks(newBooks);
   }
 
-  async function getSelectedBook(id) {
+  async function getBook(id) {
+    const book = await getBookDetails(id);
+    return book;
+  }
+
+  async function getAndSelectBook(id) {
     const book = await getBook(id);
     setSelectedBook(book);
   }
 
-  // useEffect(() => {
-  //   syncBooks();
-  // }, []);
+  async function getReservedBooks() {
+    const data = await getReservations(token);
+    setReservations(data);
+  }
+
+  async function reserve(token, bookId) {
+    const req = await reserveBook(token, bookId);
+    console.log(req);
+  }
+
+  async function returnBook(reservationId) {
+    const req = await deleteReservation(token, reservationId);
+    console.log(req);
+  }
+
+  useEffect(() => {
+    syncBooks();
+    console.log("books");
+  }, []);
 
   // Provider
-  const value = { syncBooks, books, getSelectedBook, selectedBook };
+  const value = { syncBooks, books, getAndSelectBook, selectedBook, getReservedBooks, reserve, returnBook };
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;
 }
 

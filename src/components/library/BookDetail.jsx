@@ -1,14 +1,17 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useEffect } from "react";
-import { getBook } from "../../api";
+import { getBookDetails } from "../../api";
 import { useLibrary } from "./LibraryContext";
 import Book from "./Book";
+import { useAuth } from "../auth/AuthContext";
 
 export default function BookDetail() {
+  const { token } = useAuth();
   const { bookId } = useParams();
-  const { getSelectedBook, selectedBook } = useLibrary();
+  const { getAndSelectBook, selectedBook, reserve } = useLibrary();
+  const nav = useNavigate();
   useEffect(() => {
-    getSelectedBook(bookId);
+    getAndSelectBook(bookId);
   }, []);
   return (
     <>
@@ -16,6 +19,16 @@ export default function BookDetail() {
       {selectedBook && (
         <figure id="selectedBook">
           <Book book={selectedBook} />
+          {token && selectedBook.available && (
+            <button
+              onClick={async () => {
+                reserve(token, selectedBook.id);
+                nav("/books");
+              }}
+            >
+              Reserve
+            </button>
+          )}
         </figure>
       )}
     </>

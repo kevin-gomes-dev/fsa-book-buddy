@@ -5,14 +5,16 @@ export default function Navbar() {
   return (
     <nav>
       <NavLink to={"/books"}>Books</NavLink>
-      {!token && <NavLink to={"login"}>Login</NavLink>}
       {token && (
-        <NavLink to={"/"} onClick={logout}>
-          Logout
-        </NavLink>
+        <>
+          <NavLink to={"/account"}>Account</NavLink>
+          <NavLink to={"/"} onClick={logout}>
+            Logout
+          </NavLink>
+        </>
       )}
+      {!token && <NavLink to={"login"}>Login</NavLink>}
       {!token && <NavLink to={"/register"}>Register</NavLink>}
-      {token && <NavLink to={"/account"}>Account</NavLink>}
     </nav>
   );
 }
