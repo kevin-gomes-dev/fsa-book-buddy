@@ -1,6 +1,5 @@
 import { useContext, useState, createContext, useEffect } from "react";
 import { deleteReservation, getBookDetails, getBooks, getReservations, reserveBook } from "../../api";
-import data from "../../../sample_data";
 import { useAuth } from "../auth/AuthContext";
 
 const LibraryContext = createContext();
