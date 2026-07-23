@@ -8,17 +8,29 @@ export function AuthProvider({ children }) {
 
   // Route whether we are logging in or registering a new account
   async function routeAuth(creds, isLogin) {
-    const data = isLogin ? await loginOrRegister(creds, true) : await loginOrRegister(creds, false);
-    setToken(data.token);
-    sessionStorage.setItem("token", data.token);
+    try {
+      const data = isLogin ? await loginOrRegister(creds, true) : await loginOrRegister(creds, false);
+      setToken(data.token);
+      sessionStorage.setItem("token", data.token);
+    } catch (e) {
+      throw new Error(e);
+    }
   }
 
   async function login(creds) {
-    routeAuth(creds, true);
+    try {
+      await routeAuth(creds, true);
+    } catch (e) {
+      throw Error(e);
+    }
   }
 
   async function register(creds) {
-    routeAuth(creds, false);
+    try {
+      await routeAuth(creds, false);
+    } catch (e) {
+      throw Error(e);
+    }
   }
 
   async function logout() {
@@ -27,8 +39,12 @@ export function AuthProvider({ children }) {
   }
 
   async function getUserInfo() {
-    const data = await getAccountDetails(token);
-    setUserInfo(data);
+    try {
+      const data = await getAccountDetails(token);
+      setUserInfo(data);
+    } catch (e) {
+      throw Error(e);
+    }
   }
 
   // Provider

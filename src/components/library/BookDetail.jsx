@@ -8,7 +8,7 @@ import { useAuth } from "../auth/AuthContext";
 export default function BookDetail() {
   const { token } = useAuth();
   const { bookId } = useParams();
-  const { getAndSelectBook, selectedBook, reserve, syncBooks } = useLibrary();
+  const { getAndSelectBook, selectedBook, reserve } = useLibrary();
   const nav = useNavigate();
   useEffect(() => {
     getAndSelectBook(bookId);
@@ -22,7 +22,7 @@ export default function BookDetail() {
           {token && selectedBook.available && (
             <button
               onClick={async () => {
-                reserve(token, selectedBook.id);
+                await reserve(token, selectedBook.id);
                 nav("/books");
               }}
             >

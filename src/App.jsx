@@ -12,7 +12,6 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Books />} />
         <Route path="/books" element={<Books />} />
-        <Route path="logout" element={<h2>You are currently logged out.</h2>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/books/:bookId" element={<BookDetail />} />

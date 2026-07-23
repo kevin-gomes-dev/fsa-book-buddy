@@ -1,5 +1,18 @@
+/**
+ * @typedef Book A book
+ * @property {string} coverimage The link to an image of the book
+ * @property {string} title
+ * @property {string} author
+ * @property {string} description
+ * @property {boolean} available Boolean for if it's available or not
+ */
+
+/**
+ * @param {object} props Standard reactjs
+ * @param {Book} props.book The book to display
+ * @returns {*} A figure component with the book, title given class name "bookTitle"
+ */
 export default function Book({ book }) {
-  //   console.log(book[Object.keys(book)]);
   return (
     <figure>
       <img src={book.coverimage} alt={book.title + " Cover Image"} />

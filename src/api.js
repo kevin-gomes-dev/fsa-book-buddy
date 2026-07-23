@@ -26,8 +26,7 @@ export async function getBooks() {
     const req = await axios.get(API + "/books");
     if (req.status === 200) return req.data;
   } catch (e) {
-    logError(e, "getBooks");
-    return [];
+    throw new Error(e);
   }
 }
 
@@ -41,8 +40,7 @@ export async function getBookDetails(id) {
     const req = await axios.get(API + "/books/" + id);
     if (req.status === 200) return req.data;
   } catch (e) {
-    logError(e, "getBook");
-    return null;
+    throw new Error(e);
   }
 }
 
@@ -58,8 +56,7 @@ export async function loginOrRegister(credentials, isLogin) {
     const req = await axios.post(API + url, credentials);
     if (req.status === 200) return req.data;
   } catch (e) {
-    logError(e, "getBook");
-    return null;
+    throw new Error(e);
   }
 }
 
@@ -72,8 +69,7 @@ export async function getAccountDetails(token) {
     const req = await axios.get(API + "/users/me", { headers: { Authorization: "Bearer " + token } });
     if (req.status === 200) return req.data;
   } catch (e) {
-    logError(e, "getAccountDetails");
-    return null;
+    throw new Error(e);
   }
 }
 
@@ -87,8 +83,7 @@ export async function getReservations(token) {
     const req = await axios.get(API + "/reservations", { headers: { Authorization: "Bearer " + token } });
     if (req.status === 200) return req.data;
   } catch (e) {
-    logError(e, "reserveBook");
-    return null;
+    throw new Error(e);
   }
 }
 
@@ -103,7 +98,7 @@ export async function reserveBook(token, bookId) {
     const req = await axios.post(API + "/reservations", { bookId }, { headers: { Authorization: "Bearer " + token } });
     return req;
   } catch (e) {
-    logError(e, "reserveBook");
+    throw new Error(e);
   }
 }
 
@@ -114,6 +109,6 @@ export async function deleteReservation(token, reservationId) {
     });
     return req;
   } catch (e) {
-    logError(e, "deleteBook");
+    throw new Error(e);
   }
 }

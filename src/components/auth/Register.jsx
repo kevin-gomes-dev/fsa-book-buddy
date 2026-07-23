@@ -1,31 +1,39 @@
 import { useNavigate } from "react-router";
 import { useAuth } from "./AuthContext";
+import { useState } from "react";
 export default function Register() {
   const { register } = useAuth();
   const nav = useNavigate();
-  function handleRegister(ev) {
-    ev.preventDefault();
-    const formData = new FormData(ev.target);
+  const [error, setError] = useState();
+
+  async function handleRegister(formData) {
+    // ev.preventDefault();
+    // const formData = new FormData(ev.target);
     const creds = {
       firstname: formData.get("firstname"),
       lastname: formData.get("lastname"),
       email: formData.get("email"),
       password: formData.get("password"),
     };
-    register(creds);
-    nav("/");
+    try {
+      await register(creds);
+      nav("/");
+    } catch (e) {
+      setError(e.message);
+    }
   }
+
   return (
     <>
       <h1>Register!</h1>
-      <form onSubmit={handleRegister}>
+      <form action={handleRegister}>
         <label>
           First Name:
-          <input name="firstname" value="Your" />
+          <input name="firstname" />
         </label>
         <label>
           Last Name:
-          <input name="lastname" value="Mom" />
+          <input name="lastname" />
         </label>
         <label>
           Email:
@@ -33,11 +41,11 @@ export default function Register() {
         </label>
         <label>
           Password:
-          <input name="password" type="password" required value="password" />
+          <input name="password" type="password" required />
         </label>
-        {/* <input type="submit" value="Login" /> */}
-        <button>test</button>
+        <input type="submit" value="Register" />
       </form>
+      {error && <p role="alert">{error}</p>}
     </>
   );
 }

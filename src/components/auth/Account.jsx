@@ -5,11 +5,10 @@ import { useLibrary } from "../library/LibraryContext";
 import { NavLink } from "react-router";
 export default function Account() {
   const { getUserInfo, userInfo } = useAuth();
-  const { books, getReservedBooks, returnBook, syncBooks } = useLibrary();
+  const { books, returnBook, syncBooks } = useLibrary();
 
   useEffect(() => {
     getUserInfo();
-    syncBooks();
   }, []);
 
   return (
@@ -29,7 +28,7 @@ export default function Account() {
                   <Book book={books.find((book) => book.id === reservation.bookid)} />
                   <button
                     onClick={async () => {
-                      returnBook(reservation.id);
+                      await returnBook(reservation.id);
                     }}
                   >
                     Return

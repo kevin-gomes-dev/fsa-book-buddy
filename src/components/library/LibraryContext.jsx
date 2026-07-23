@@ -2,9 +2,11 @@ import { useContext, useState, createContext, useEffect } from "react";
 import { deleteReservation, getBookDetails, getBooks, getReservations, reserveBook } from "../../api";
 import data from "../../../sample_data";
 import { useAuth } from "../auth/AuthContext";
+
 const LibraryContext = createContext();
+
 export function LibraryProvider({ children }) {
-  // State (remove sample data and use useEffect)
+  // State
   const [books, setBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState();
   const [reservations, setReservations] = useState();
@@ -12,39 +14,62 @@ export function LibraryProvider({ children }) {
 
   // Logic
   async function syncBooks() {
-    const newBooks = await getBooks();
-    setBooks(newBooks);
+    try {
+      const newBooks = await getBooks();
+      setBooks(newBooks);
+    } catch (e) {
+      throw new Error(e);
+    }
   }
 
   async function getBook(id) {
-    const book = await getBookDetails(id);
-    return book;
+    try {
+      const book = await getBookDetails(id);
+      return book;
+    } catch (e) {
+      throw new Error(e);
+    }
   }
 
   async function getAndSelectBook(id) {
-    const book = await getBook(id);
-    setSelectedBook(book);
+    try {
+      const book = await getBookDetails(id);
+      setSelectedBook(book);
+    } catch (e) {
+      throw new Error(e);
+    }
   }
 
   async function getReservedBooks() {
-    const data = await getReservations(token);
-    setReservations(data);
+    try {
+      const data = await getReservations(token);
+      setReservations(data);
+    } catch (e) {
+      throw new Error(e);
+    }
   }
 
   async function reserve(token, bookId) {
-    const req = await reserveBook(token, bookId);
-    await syncBooks();
+    try {
+      const req = await reserveBook(token, bookId);
+      await syncBooks();
+    } catch (e) {
+      throw new Error(e);
+    }
   }
 
   async function returnBook(reservationId) {
-    const req = await deleteReservation(token, reservationId);
-    await getUserInfo();
-    await syncBooks();
+    try {
+      const req = await deleteReservation(token, reservationId);
+      await getUserInfo();
+      await syncBooks();
+    } catch (e) {
+      throw new Error(e);
+    }
   }
 
   useEffect(() => {
     syncBooks();
-    console.log("books");
   }, []);
 
   // Provider
@@ -52,6 +77,7 @@ export function LibraryProvider({ children }) {
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;
 }
 
+// Hook
 export function useLibrary() {
   const context = useContext(LibraryContext);
   if (!context) throw new Error("Used outside of LibraryProvider");

@@ -1,15 +1,21 @@
 import { useNavigate } from "react-router";
 import { useAuth } from "./AuthContext";
+import { useState } from "react";
 export default function Login() {
   const { login } = useAuth();
   const nav = useNavigate();
+  const [error, setError] = useState();
 
-  function handleLogin(formData) {
+  async function handleLogin(formData) {
     // ev.preventDefault();
     // const formData = new FormData(ev.target);
-    const creds = { email: formData.get("email"), password: formData.get("password") };
-    login(creds);
-    nav("/books");
+    try {
+      const creds = { email: formData.get("email"), password: formData.get("password") };
+      await login(creds);
+      nav("/books");
+    } catch (e) {
+      setError(e.message);
+    }
   }
   return (
     <>
@@ -23,8 +29,9 @@ export default function Login() {
           Password:
           <input name="password" type="password" required />
         </label>
-        <button>Login</button>
+        <input type="submit" value="Login" />
       </form>
+      {error && <p role="alert">{error}</p>}
     </>
   );
 }
